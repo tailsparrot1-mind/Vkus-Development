@@ -1038,3 +1038,13 @@ GitHub Actions run `45061578453`, commit `93677d4f2c4f356fa794cd0fb10f82a30dd282
 ### Следующий рабочий шаг
 
 Не пересоздавать UI и не запускать повторно зелёные проверки. Продолжить с проверки PWA-подготовки к публикации: проверить icon assets для iOS/Android, уточнить Auth redirect/email settings и localStorage session risk, затем подготовить Cloudflare Pages Free deployment. После этого подключить Expo mobile-app к той же модели данных и API, сохранив общую авторизацию и синхронизацию.
+
+
+### PWA iOS icon — 06.12.2026
+
+- Ветка `feature/marketplace-pwa-free-launch` обновлена до commit `3aca9e4a2484bb728f3aa87c173494bc861fa071`; PR #7 остаётся Draft.
+- Добавлен `icons/apple-touch-icon.png` размером 180×180 для iOS Safari. Ссылка `rel="apple-touch-icon"` добавлена в HTML; PNG добавлен в manifest и service-worker shell cache. Существующая SVG-иконка сохранена для остальных PWA-клиентов.
+- Добавлен тест, проверяющий HTML link, запись в manifest и наличие PNG.
+- Workflow для commit `3aca9e4a2484bb728f3aa87c173494bc861fa071`: compile — SUCCESS; PWA static/browser transport + live read-only Supabase checks — SUCCESS; Marketplace WebView smoke и License Store WebView smoke на момент записи ещё выполняются. Не считать workflow завершённым до получения итоговых статусов.
+- Предыдущий зелёный baseline #211 на commit `5e4bafb086fc4c35ec70ac99b6240a5dab20d9d5` остаётся подтверждённым для role-gate интеграции.
+- Следующая проверка — только дождаться завершения текущего workflow #212 и зафиксировать итог; не запускать те же тесты повторно без изменения кода.
